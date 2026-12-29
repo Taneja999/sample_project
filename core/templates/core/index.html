@@ -1,161 +1,31 @@
 {% extends "core/base.html" %}
 
-{% block title %}Nexaprime — Tools Hub{% endblock %}
+{% block title %}Home - My App{% endblock %}
 
 {% block content %}
-  <section class="mb-10 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm">
-    <p class="text-xs font-semibold uppercase tracking-wider text-prime-600">Modular Utilities</p>
-    <h1 class="mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
-      Nexaprime Operations Hub
+<div class="bg-white border border-gray-200 rounded-xl p-10 text-center shadow-sm max-w-2xl mx-auto mt-10">
+    <h1 class="text-3xl font-bold text-gray-900 mb-3">
+        Welcome to Your New Project
     </h1>
-    <p class="mt-2 max-w-2xl text-sm sm:text-base text-slate-600">
-      Documents, web extraction, spreadsheets, and image pipelines ek jagah. Abhi placeholders (<code class="rounded bg-slate-100 px-1.5 py-0.5 text-xs">#</code>) lage hain—app URLs ready hote hi wire kar denge.
+    <p class="text-gray-600 mb-6">
+        Authentication is ready. Start building your apps from here.
     </p>
-  </section>
 
-  <div class="space-y-12">
-    <!-- PDF Tools -->
-    <section id="pdf-tools" aria-labelledby="pdf-heading">
-      <div class="mb-4 flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
-          <span class="h-2.5 w-2.5 rounded-full bg-accent-pdf"></span>
-          <h2 id="pdf-heading" class="text-xl font-semibold text-slate-900">PDF Tools</h2>
+    {% if user.is_authenticated %}
+        <div class="inline-block px-4 py-2 rounded-lg bg-green-50 text-green-700 text-sm font-medium border border-green-200">
+            Logged in as <strong>{{ user.email }}</strong>
         </div>
-        <a href="#" class="group inline-flex items-center gap-1 text-sm font-medium text-accent-pdf hover:underline">
-          <span>Explore All</span>
-          <span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5">&rarr;</span>
-        </a>
-      </div>
-      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
-        <a href="#" class="rounded-xl border border-slate-200 bg-white p-4 transition hover:-translate-y-0.5 hover:border-rose-300 hover:shadow-sm">
-          <h3 class="font-medium text-slate-900">Upload &amp; Store</h3>
-          <p class="mt-1 text-xs text-slate-500">Validate and save PDF files.</p>
-        </a>
-        <a href="#" class="rounded-xl border border-slate-200 bg-white p-4 transition hover:-translate-y-0.5 hover:border-rose-300 hover:shadow-sm">
-          <h3 class="font-medium text-slate-900">Quick Viewer</h3>
-          <p class="mt-1 text-xs text-slate-500">Inspect pages in browser.</p>
-        </a>
-        <a href="#" class="rounded-xl border border-slate-200 bg-white p-4 transition hover:-translate-y-0.5 hover:border-rose-300 hover:shadow-sm">
-          <h3 class="font-medium text-slate-900">Merge PDFs</h3>
-          <p class="mt-1 text-xs text-slate-500">Combine multiple documents.</p>
-        </a>
-        <a href="#" class="rounded-xl border border-slate-200 bg-white p-4 transition hover:-translate-y-0.5 hover:border-rose-300 hover:shadow-sm">
-          <h3 class="font-medium text-slate-900">Overwrite File</h3>
-          <p class="mt-1 text-xs text-slate-500">Replace target PDF safely.</p>
-        </a>
-        <a href="#" class="rounded-xl border border-slate-200 bg-white p-4 transition hover:-translate-y-0.5 hover:border-rose-300 hover:shadow-sm">
-          <h3 class="font-medium text-slate-900">Cleanup Queue</h3>
-          <p class="mt-1 text-xs text-slate-500">Manual file removal controls.</p>
-        </a>
-      </div>
-    </section>
-
-    <!-- HTML & Scraping -->
-    <section id="html-scraping" aria-labelledby="html-heading">
-      <div class="mb-4 flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
-          <span class="h-2.5 w-2.5 rounded-full bg-accent-html"></span>
-          <h2 id="html-heading" class="text-xl font-semibold text-slate-900">HTML &amp; Scraping</h2>
+    {% else %}
+        <div class="flex justify-center gap-3">
+            <a href="{% url 'login' %}"
+                class="px-5 py-2.5 rounded-lg border border-gray-300 text-gray-700 font-medium hover:bg-gray-100 transition">
+                Login
+            </a>
+            <a href="{% url 'register' %}"
+                class="px-5 py-2.5 rounded-lg bg-blue-600 text-white font-medium hover:bg-blue-700 transition">
+                Create Account
+            </a>
         </div>
-        <a href="#" class="group inline-flex items-center gap-1 text-sm font-medium text-accent-html hover:underline">
-          <span>Explore All</span>
-          <span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5">&rarr;</span>
-        </a>
-      </div>
-      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
-        <a href="#" class="rounded-xl border border-slate-200 bg-white p-4 transition hover:-translate-y-0.5 hover:border-sky-300 hover:shadow-sm">
-          <h3 class="font-medium text-slate-900">Path Normalizer</h3>
-          <p class="mt-1 text-xs text-slate-500">Rewrite HTML links cleanly.</p>
-        </a>
-        <a href="#" class="rounded-xl border border-slate-200 bg-white p-4 transition hover:-translate-y-0.5 hover:border-sky-300 hover:shadow-sm">
-          <h3 class="font-medium text-slate-900">DOM Parser</h3>
-          <p class="mt-1 text-xs text-slate-500">Extract selectors from markup.</p>
-        </a>
-        <a href="#" class="rounded-xl border border-slate-200 bg-white p-4 transition hover:-translate-y-0.5 hover:border-sky-300 hover:shadow-sm">
-          <h3 class="font-medium text-slate-900">Link Auditor</h3>
-          <p class="mt-1 text-xs text-slate-500">Collect internal &amp; asset URLs.</p>
-        </a>
-        <a href="#" class="rounded-xl border border-slate-200 bg-white p-4 transition hover:-translate-y-0.5 hover:border-sky-300 hover:shadow-sm">
-          <h3 class="font-medium text-slate-900">Table Exporter</h3>
-          <p class="mt-1 text-xs text-slate-500">Turn HTML tables into rows.</p>
-        </a>
-        <a href="#" class="rounded-xl border border-slate-200 bg-white p-4 transition hover:-translate-y-0.5 hover:border-sky-300 hover:shadow-sm">
-          <h3 class="font-medium text-slate-900">Snapshot Diff</h3>
-          <p class="mt-1 text-xs text-slate-500">Compare saved HTML extracts.</p>
-        </a>
-      </div>
-    </section>
-
-    <!-- CSV Tools -->
-    <section id="csv-tools" aria-labelledby="csv-heading">
-      <div class="mb-4 flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
-          <span class="h-2.5 w-2.5 rounded-full bg-accent-csv"></span>
-          <h2 id="csv-heading" class="text-xl font-semibold text-slate-900">CSV Tools</h2>
-        </div>
-        <a href="#" class="group inline-flex items-center gap-1 text-sm font-medium text-accent-csv hover:underline">
-          <span>Explore All</span>
-          <span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5">&rarr;</span>
-        </a>
-      </div>
-      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
-        <a href="#" class="rounded-xl border border-slate-200 bg-white p-4 transition hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-sm">
-          <h3 class="font-medium text-slate-900">Grid Editor</h3>
-          <p class="mt-1 text-xs text-slate-500">Spreadsheet-style CSV edits.</p>
-        </a>
-        <a href="#" class="rounded-xl border border-slate-200 bg-white p-4 transition hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-sm">
-          <h3 class="font-medium text-slate-900">Row Pruner</h3>
-          <p class="mt-1 text-xs text-slate-500">Trim blank records quickly.</p>
-        </a>
-        <a href="#" class="rounded-xl border border-slate-200 bg-white p-4 transition hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-sm">
-          <h3 class="font-medium text-slate-900">Schema Check</h3>
-          <p class="mt-1 text-xs text-slate-500">Verify headers and delimiters.</p>
-        </a>
-        <a href="#" class="rounded-xl border border-slate-200 bg-white p-4 transition hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-sm">
-          <h3 class="font-medium text-slate-900">Catalog Merge</h3>
-          <p class="mt-1 text-xs text-slate-500">Combine SKU sheets safely.</p>
-        </a>
-        <a href="#" class="rounded-xl border border-slate-200 bg-white p-4 transition hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-sm">
-          <h3 class="font-medium text-slate-900">CSV Download</h3>
-          <p class="mt-1 text-xs text-slate-500">Export UTF-8 cleaned files.</p>
-        </a>
-      </div>
-    </section>
-
-    <!-- Image Tools -->
-    <section id="image-tools" aria-labelledby="img-heading">
-      <div class="mb-4 flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
-          <span class="h-2.5 w-2.5 rounded-full bg-accent-img"></span>
-          <h2 id="img-heading" class="text-xl font-semibold text-slate-900">Image Tools</h2>
-        </div>
-        <a href="#" class="group inline-flex items-center gap-1 text-sm font-medium text-accent-img hover:underline">
-          <span>Explore All</span>
-          <span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5">&rarr;</span>
-        </a>
-      </div>
-      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
-        <a href="#" class="rounded-xl border border-slate-200 bg-white p-4 transition hover:-translate-y-0.5 hover:border-amber-300 hover:shadow-sm">
-          <h3 class="font-medium text-slate-900">Batch Resize</h3>
-          <p class="mt-1 text-xs text-slate-500">Fit listing dimensions.</p>
-        </a>
-        <a href="#" class="rounded-xl border border-slate-200 bg-white p-4 transition hover:-translate-y-0.5 hover:border-amber-300 hover:shadow-sm">
-          <h3 class="font-medium text-slate-900">Format Convert</h3>
-          <p class="mt-1 text-xs text-slate-500">WebP, PNG, and JPEG output.</p>
-        </a>
-        <a href="#" class="rounded-xl border border-slate-200 bg-white p-4 transition hover:-translate-y-0.5 hover:border-amber-300 hover:shadow-sm">
-          <h3 class="font-medium text-slate-900">Compress</h3>
-          <p class="mt-1 text-xs text-slate-500">Reduce weight with quality.</p>
-        </a>
-        <a href="#" class="rounded-xl border border-slate-200 bg-white p-4 transition hover:-translate-y-0.5 hover:border-amber-300 hover:shadow-sm">
-          <h3 class="font-medium text-slate-900">Aspect Crop</h3>
-          <p class="mt-1 text-xs text-slate-500">Center-crop product frames.</p>
-        </a>
-        <a href="#" class="rounded-xl border border-slate-200 bg-white p-4 transition hover:-translate-y-0.5 hover:border-amber-300 hover:shadow-sm">
-          <h3 class="font-medium text-slate-900">Strip Metadata</h3>
-          <p class="mt-1 text-xs text-slate-500">Clean EXIF before upload.</p>
-        </a>
-      </div>
-    </section>
-  </div>
+    {% endif %}
+</div>
 {% endblock %}
