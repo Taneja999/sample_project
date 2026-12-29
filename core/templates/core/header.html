@@ -1,0 +1,51 @@
+<header class="sticky top-0 z-30 border-b border-slate-200/90 bg-white/95 backdrop-blur">
+  <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+    <a href="{% url 'core:myindex' %}" class="flex items-center gap-2.5 font-semibold text-slate-900">
+      <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-prime-600 text-sm font-bold text-white">
+        NP
+      </span>
+      <span class="text-lg tracking-tight">Nexaprime</span>
+    </a>
+
+    <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+      <a href="{% url 'core:myindex' %}#pdf-tools" class="hover:text-accent-pdf transition-colors">PDF Tools</a>
+      <a href="{% url 'core:myindex' %}#html-scraping" class="hover:text-accent-html transition-colors">HTML &amp; Scraping</a>
+      <a href="{% url 'core:myindex' %}#csv-tools" class="hover:text-accent-csv transition-colors">CSV Tools</a>
+      <a href="{% url 'core:myindex' %}#image-tools" class="hover:text-accent-img transition-colors">Image Tools</a>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      {% if request.user.is_authenticated %}
+        <span
+          title="{{ request.user.full_name|default:request.user.email }}"
+          class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-prime-100 text-xs font-bold text-prime-700 ring-1 ring-inset ring-prime-600/20"
+        >
+          {{ request.user.initials }}
+        </span>
+
+        <form method="post" action="{% url 'accounts:logout' %}" class="m-0">
+          {% csrf_token %}
+          <button
+            type="submit"
+            class="rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 transition-colors"
+          >
+            Logout
+          </button>
+        </form>
+      {% else %}
+        <a
+          href="{% url 'accounts:login' %}"
+          class="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors"
+        >
+          Sign In
+        </a>
+        <a
+          href="{% url 'accounts:register' %}"
+          class="rounded-lg bg-prime-600 px-3.5 py-2 text-sm font-medium text-white hover:bg-prime-700 transition-colors"
+        >
+          Register
+        </a>
+      {% endif %}
+    </div>
+  </div>
+</header>
